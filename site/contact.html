@@ -35,8 +35,7 @@
 <h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">Send Luke a message</h1>
 <p class="blurb" style="margin:0">Questions about using a hymn in your church, lead sheets, suggestions, or anything else. Luke would love to hear from you.</p>
 </div>
-<!-- Point action at a form service (for example Formspree or the WordPress contact form) so messages reach Luke's inbox. -->
-<form action="[FORM ENDPOINT]" method="post">
+<form name="contact" method="post" action="/thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty <input name="company"></label></p>
 <label><span>Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required></label>
 <label><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
 <label>Church (optional)<input type="text" name="church" autocomplete="organization"></label>
@@ -45,7 +44,7 @@
 <button class="btn red" type="submit">Send message</button>
 <p class="small" id="formnote" role="status"></p>
 </form>
-<script>{const f=document.querySelector('form');f.addEventListener('submit',e=>{if(f.getAttribute('action').startsWith('[')){e.preventDefault();document.getElementById('formnote').textContent='Preview only: this form is not connected yet, so nothing was sent.'}})}</script>
+<script>{const f=document.querySelector('form');f.addEventListener('submit',e=>{if((f.getAttribute('action')||'').startsWith('[')){e.preventDefault();document.getElementById('formnote').textContent='Preview only: this form is not connected yet, so nothing was sent.'}})}</script>
 </div>
 <aside class="side">
 <div class="panel">

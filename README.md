@@ -21,5 +21,5 @@ This overwrites the files in `site/`, so make one-off page edits in the script t
 ## Still to do
 
 - About section: replace "[Insert bio here]" on the home page.
-- Contact form: connect `[FORM ENDPOINT]` in `contact.html` to a form service (Netlify Forms works: add `data-netlify="true"` to the form and remove the action).
+- Contact form: uses Netlify Forms. Turn on form detection in Netlify (Forms page), then set up email notifications so messages reach Luke.
 - Lead sheets and chord charts: add PDFs and link them on each release page.

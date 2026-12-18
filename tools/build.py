@@ -348,6 +348,7 @@ def index_page():
                 'Congregational hymns by Luke Hill: theologically rich words set to melodies a whole church can sing.')
 
 def contact_page():
+    form_open = '<form action="[FORM ENDPOINT]" method="post">' if PREVIEW else '<form name="contact" method="post" action="/thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty <input name="company"></label></p>'
     body = '''<div class="wrap">
 <div class="cols" style="padding-top:72px">
 <div class="main">
@@ -356,8 +357,7 @@ def contact_page():
 <h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">Send Luke a message</h1>
 <p class="blurb" style="margin:0">Questions about using a hymn in your church, lead sheets, suggestions, or anything else. Luke would love to hear from you.</p>
 </div>
-<!-- Point action at a form service (for example Formspree or the WordPress contact form) so messages reach Luke's inbox. -->
-<form action="[FORM ENDPOINT]" method="post">
+''' + form_open + '''
 <label><span>Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required></label>
 <label><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
 <label>Church (optional)<input type="text" name="church" autocomplete="organization"></label>
@@ -366,7 +366,7 @@ def contact_page():
 <button class="btn red" type="submit">Send message</button>
 <p class="small" id="formnote" role="status"></p>
 </form>
-<script>{const f=document.querySelector('form');f.addEventListener('submit',e=>{if(f.getAttribute('action').startsWith('[')){e.preventDefault();document.getElementById('formnote').textContent='Preview only: this form is not connected yet, so nothing was sent.'}})}</script>
+<script>{const f=document.querySelector('form');f.addEventListener('submit',e=>{if((f.getAttribute('action')||'').startsWith('[')){e.preventDefault();document.getElementById('formnote').textContent='Preview only: this form is not connected yet, so nothing was sent.'}})}</script>
 </div>
 <aside class="side">
 <div class="panel">
@@ -385,6 +385,8 @@ os.makedirs(OUT + '/music')
 open(OUT + '/style.css', 'w').write(BASE_CSS.strip() + '\n' + EXTRA_CSS)
 open(OUT + '/index.html', 'w').write(index_page())
 open(OUT + '/contact.html', 'w').write(contact_page())
+thanks = '<div class="wrap"><div class="cols" style="padding-top:96px"><div class="main"><div><p class="eyebrow">Message sent</p><h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">Thank you</h1><p class="blurb" style="margin:0">Luke has your message and will get back to you soon.</p><p style="margin-top:28px"><a class="btn dark" href="index.html">Back to the home page</a></p></div></div></div></div>'
+open(OUT + '/thanks.html', 'w').write(page('Thank you | Hymns for the Church', thanks, 0, 'Thanks for contacting Hymns for the Church.'))
 for r in R:
     open(f'{OUT}/music/{r[1]}.html', 'w').write(release_page(r))
 print('pages:', 2 + len(R))
