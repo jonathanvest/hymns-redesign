@@ -55,14 +55,44 @@ ALSO_ON = {
  'i-asked-the-lord': 'hymns-for-the-church-ep',
 }
 
+TRACK_SP = {
+ 'mens-retreat': ['6myzVUnSEOVL95MUeQNyWi', '2Fgrz9SaWqu3oSJ7bybut0', '7oDOSEAOQKQrTg57skUSRU', '49V1L73SjV2kza7dZgtGCN', '3A7RH4LMzMDjd5U0S03n27'],
+ 'the-voyage-of-life': ['2oTwgnCbxfOOynUllsl4Ax', '1BzaezCTEW7cWcPgE4P8NK', '4cp5vCaS3kVhAg8y5PwSdl', '24EoSxS7kFzQIUJOxo3spk'],
+ 'glory-road': ['0dju40iBhqgtys6S7QIeFa', '5OYeZyiji2MpTENmCsYrG5', '14ffz1o7IUWbo21v48pz41', '6cLg1byyEsuCB9CTLishQX', '5TYPCClgg9lzsdpGJFXPl0', '4A7qDHwPOLtXJw4OC5lB8I', '5Wyx28p4ASnWGNCoa2I8KD', '5QhDD1T07K43eaJsLHwNmo'],
+ 'hymns-for-the-church-ep': ['2V0bpW7SgLMf2uAL9P0LB4', '6GBTsl35NoKHcmIon0pucd', '0sIgesW656h17Sh176wHkq', '6Jf80B7hyeVmD3BNXQeS3g', '0Nwa3lv2VKJSjfk3xXb9dg'],
+}
+APPLE_TRACK = {
+ ('mens-retreat', 1): 'i-know-that-my-redeemer-lives/1894404679?i=1894404683',
+ ('mens-retreat', 2): 'theyll-know-we-are-christians/1894404679?i=1894404864',
+ ('glory-road', 1): 'doubts/1820074697?i=1820074698', ('glory-road', 2): 'ruin-your-life/1820074697?i=1820074700',
+ ('glory-road', 4): 'wisdom/1820074697?i=1820074702', ('glory-road', 8): 'glory-road/1820074697?i=1820074706',
+ ('hymns-for-the-church-ep', 1): 'when-we-all-get-to-heaven/1734717092?i=1734717095',
+ ('hymns-for-the-church-ep', 2): 'i-asked-the-lord/1734717092?i=1734717096',
+ ('hymns-for-the-church-ep', 3): 'help-me-to-be-holy/1734717092?i=1734717097',
+ ('hymns-for-the-church-ep', 5): 'god-moves-in-a-mysterious-way/1734717092?i=1734717100',
+}
+# album track -> single page with the same song
+AS_SINGLE = {
+ ('glory-road', 1): 'doubts', ('glory-road', 2): 'ruin-your-life', ('glory-road', 5): 'youll-never-be-ready',
+ ('the-voyage-of-life', 1): 'childhood', ('hymns-for-the-church-ep', 1): 'when-we-all-get-to-heaven',
+ ('hymns-for-the-church-ep', 2): 'i-asked-the-lord', ('hymns-for-the-church-ep', 5): 'god-moves-in-a-mysterious-way-live',
+}
+
+def slugify(t):
+    import re
+    return re.sub(r'[^a-z0-9]+', '-', t.lower().replace('\u2019', '').replace("'", '')).strip('-')
+
+def song_slug(rslug, title):
+    return f'{rslug}--{slugify(title)}'
+
 # Songs list on the home page -> which release page
 SONGS = [
  ("Bread of Life", "bread-of-life", "Newest"),
  ("God Moves in a Mysterious Way", "god-moves-in-a-mysterious-way-live", "Studio and live"),
  ("I Asked the Lord", "i-asked-the-lord", ""),
  ("When We All Get to Heaven", "when-we-all-get-to-heaven", ""),
- ("Help Me to Be Holy", "hymns-for-the-church-ep", ""),
- ("Day of Judgment! Day of Wonders!", "hymns-for-the-church-ep", ""),
+ ("Help Me to Be Holy", "../songs/hymns-for-the-church-ep--help-me-to-be-holy", ""),
+ ("Day of Judgment! Day of Wonders!", "../songs/hymns-for-the-church-ep--day-of-judgment-day-of-wonders", ""),
  ("Your Neighbors Are Perishing", "your-neighbors-are-perishing", ""),
 ]
 
@@ -85,7 +115,14 @@ EXTRA_CSS = """
 .side{flex:1 1 300px;display:flex;flex-direction:column;gap:20px}
 h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 16px}
 .tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.tracks li{display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}
+.tracks li{border-bottom:1px solid var(--line)}
+.tracks li a{display:flex;gap:16px;align-items:baseline;padding:16px 4px;color:var(--ink);text-decoration:none;transition:background .15s}
+.tracks li a:hover{background:var(--paper2)}
+.tracks li a:hover .tt{color:var(--accent)}
+.tracks .arr{color:var(--accent);font-weight:500}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px;font-size:15px}
+.pn a{font-weight:500;text-decoration:none}
+.pn span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
 .tracks .tn{flex:0 0 24px;font-size:14px;color:var(--soft)}
 .tracks .tt{flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:24px}
 .tracks .td{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
@@ -185,10 +222,9 @@ def release_page(r):
         meta += f'<span>{n} songs</span>'
     rows = ''
     for i, (t, d, y) in enumerate(tracks, 1):
-        rows += f'<li><span class="tn">{i:02d}</span><span class="tt">{esc(t)}</span>'
+        rows += f'<li><a href="../songs/{song_slug(slug, t)}.html"><span class="tn">{i:02d}</span><span class="tt">{esc(t)}</span>'
         if d: rows += f'<span class="td">{d}</span>'
-        if y: rows += f'<a href="{YT}{y}">Watch</a>'
-        rows += '</li>\n'
+        rows += '<span class="arr" aria-hidden="true">&rarr;</span></a></li>\n'
     vids = [(t, y) for t, d, y in tracks if y]
     video = ''
     if vids:
@@ -249,6 +285,75 @@ def release_page(r):
 </div>'''
     desc = f'{title}, {kind.lower()} by Luke Hill ({year}). Listen, watch and find lead sheets for your church.'
     return page(f'{title} | Hymns for the Church', body, 1, desc)
+
+def song_page(r, i):
+    rtitle, rslug, kind, year, sid, date, tracks, blurb = r
+    t, d, y = tracks[i - 1]
+    tsp = TRACK_SP[rslug][i - 1]
+    meta = f'<span>Track {i} of {len(tracks)}</span>'
+    if d: meta += f'<span>{d}</span>'
+    meta += f'<span>{kind} &middot; {year}</span>'
+    video = ''
+    if y:
+        if PREVIEW:
+            video = f'<div><h3>Watch</h3><a class="video vprev" href="{YT}{y}"><span class="play" aria-hidden="true"></span><span>Watch &ldquo;{esc(t)}&rdquo; on YouTube</span></a></div>'
+        else:
+            video = f'<div><h3>Watch</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{y}" title="{esc(t)} video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>'
+    if PREVIEW:
+        player = f'<div><h3>Play</h3><a class="pprev" href="https://open.spotify.com/track/{tsp}"><span class="play sm" aria-hidden="true"></span><span><strong>{esc(t)}</strong><br>Play on Spotify</span></a></div>'
+    else:
+        player = f'<div><h3>Play</h3><iframe class="spot compact" src="https://open.spotify.com/embed/track/{tsp}" title="{esc(t)} on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
+    notes = f'<p class="also">From <a href="../music/{rslug}.html">{esc(rtitle)}</a></p>'
+    single = AS_SINGLE.get((rslug, i))
+    if single:
+        st = next(x[0] for x in R if x[1] == single)
+        notes += f'<p class="also" style="font-size:15px">Also released as the single <a href="../music/{single}.html" style="font-size:15px;font-family:inherit">{esc(st)}</a></p>'
+    pn = '<nav class="pn" aria-label="Other songs on this release">'
+    if i > 1:
+        pt = tracks[i - 2][0]
+        pn += f'<a href="{song_slug(rslug, pt)}.html"><span>Previous</span>&larr; {esc(pt)}</a>'
+    else:
+        pn += '<i></i>'
+    if i < len(tracks):
+        nt = tracks[i][0]
+        pn += f'<a href="{song_slug(rslug, nt)}.html" style="text-align:right"><span>Next</span>{esc(nt)} &rarr;</a>'
+    pn += '</nav>'
+    apple = APPLE_TRACK.get((rslug, i))
+    apple_btn = f'<a class="btn line" href="{AM}{apple}">Apple Music</a>' if apple else (f'<a class="btn line" href="{AM}{APPLE[rslug]}">Apple Music</a>' if rslug in APPLE else '')
+    yt_btn = f'<a class="btn line" href="{YT}{y}">YouTube</a>' if y else ''
+    sheets = ''.join(f'<div class="dl"><span>{label}</span><em>Coming soon</em></div>\n' for label in ['Lead sheet (PDF)', 'Chord chart (PDF)', 'Lyrics'])
+    body = f'''<div class="wrap">
+<p class="crumb"><a href="../music/{rslug}.html">&larr; {esc(rtitle)}</a></p>
+<section class="rhero">
+<div style="flex:999 1 480px">
+<p class="eyebrow">Song &middot; {esc(rtitle)}</p>
+<h1 style="margin-top:12px">{esc(t)}</h1>
+</div>
+<div class="meta">{meta}</div>
+</section>
+<div class="cols">
+<div class="main">
+{video}
+{player}
+{notes}
+{pn}
+</div>
+<aside class="side">
+<div class="panel">
+<h3>Open in</h3>
+<a class="btn dark" href="https://open.spotify.com/track/{tsp}">Spotify</a>
+{apple_btn}
+{yt_btn}
+</div>
+<div class="panel">
+<h3>For your church</h3>
+<!-- Add the PDF links here when they are ready: replace each "Coming soon" with <a href="../files/your-file.pdf">Download</a> -->
+{sheets}<p class="small">Want to use this in your church before the charts are up? <a href="../contact.html">Get in touch</a>.</p>
+</div>
+</aside>
+</div>
+</div>'''
+    return page(f'{t} | Hymns for the Church', body, 1, f'{t}, from {rtitle} by Luke Hill. Listen, watch and find lead sheets for your church.')
 
 def index_page():
     songs = ''.join(
@@ -382,11 +487,18 @@ def contact_page():
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT + '/music')
+os.makedirs(OUT + '/songs')
 open(OUT + '/style.css', 'w').write(BASE_CSS.strip() + '\n' + EXTRA_CSS)
 open(OUT + '/index.html', 'w').write(index_page())
 open(OUT + '/contact.html', 'w').write(contact_page())
 thanks = '<div class="wrap"><div class="cols" style="padding-top:96px"><div class="main"><div><p class="eyebrow">Message sent</p><h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">Thank you</h1><p class="blurb" style="margin:0">Luke has your message and will get back to you soon.</p><p style="margin-top:28px"><a class="btn dark" href="index.html">Back to the home page</a></p></div></div></div></div>'
 open(OUT + '/thanks.html', 'w').write(page('Thank you | Hymns for the Church', thanks, 0, 'Thanks for contacting Hymns for the Church.'))
+n_songs = 0
 for r in R:
     open(f'{OUT}/music/{r[1]}.html', 'w').write(release_page(r))
+    if r[2] != 'Single':
+        for i in range(1, len(r[6]) + 1):
+            open(f'{OUT}/songs/{song_slug(r[1], r[6][i - 1][0])}.html', 'w').write(song_page(r, i))
+            n_songs += 1
+print('song pages:', n_songs)
 print('pages:', 2 + len(R))

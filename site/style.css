@@ -86,7 +86,14 @@ footer small{font-size:13px;color:#A89F90}
 .side{flex:1 1 300px;display:flex;flex-direction:column;gap:20px}
 h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 16px}
 .tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.tracks li{display:flex;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}
+.tracks li{border-bottom:1px solid var(--line)}
+.tracks li a{display:flex;gap:16px;align-items:baseline;padding:16px 4px;color:var(--ink);text-decoration:none;transition:background .15s}
+.tracks li a:hover{background:var(--paper2)}
+.tracks li a:hover .tt{color:var(--accent)}
+.tracks .arr{color:var(--accent);font-weight:500}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px;font-size:15px}
+.pn a{font-weight:500;text-decoration:none}
+.pn span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
 .tracks .tn{flex:0 0 24px;font-size:14px;color:var(--soft)}
 .tracks .tt{flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:24px}
 .tracks .td{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
