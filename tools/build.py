@@ -87,13 +87,19 @@ def song_slug(rslug, title):
 
 # Songs list on the home page -> which release page
 SONGS = [
- ("Bread of Life", "bread-of-life", "Newest"),
+ ("I Know That My Redeemer Lives", "../songs/mens-retreat--i-know-that-my-redeemer-lives", "New \u00b7 Men\u2019s Retreat"),
+ ("They\u2019ll Know We Are Christians", "../songs/mens-retreat--theyll-know-we-are-christians", "New \u00b7 Men\u2019s Retreat"),
+ ("The Son of God Goes Forth to War", "../songs/mens-retreat--the-son-of-god-goes-forth-to-war", "New \u00b7 Men\u2019s Retreat"),
+ ("Onward", "../songs/mens-retreat--onward", "New \u00b7 Men\u2019s Retreat"),
+ ("A Mighty Fortress Is Our God", "../songs/mens-retreat--a-mighty-fortress-is-our-god", "New \u00b7 Men\u2019s Retreat"),
+ ("Bread of Life", "bread-of-life", ""),
+ ("All Glory to the Dying Lamb", "all-glory-to-the-dying-lamb", ""),
  ("God Moves in a Mysterious Way", "god-moves-in-a-mysterious-way-live", "Studio and live"),
- ("I Asked the Lord", "i-asked-the-lord", ""),
+ ("Your Neighbors Are Perishing", "your-neighbors-are-perishing", ""),
  ("When We All Get to Heaven", "when-we-all-get-to-heaven", ""),
+ ("I Asked the Lord", "i-asked-the-lord", ""),
  ("Help Me to Be Holy", "../songs/hymns-for-the-church-ep--help-me-to-be-holy", ""),
  ("Day of Judgment! Day of Wonders!", "../songs/hymns-for-the-church-ep--day-of-judgment-day-of-wonders", ""),
- ("Your Neighbors Are Perishing", "your-neighbors-are-perishing", ""),
 ]
 
 RES = [
@@ -104,6 +110,8 @@ RES = [
  ("9Marks", "My Congregation Barely Sings; How Can I Help?", "Jonathan Leeman", "https://www.9marks.org/article/journalmy-congregation-barely-sings-how-can-i-help/"),
 ]
 
+SHOW_CHURCH_FILES = False  # set True once lead sheets are added
+
 EXTRA_CSS = """
 .crumb{padding:28px 0 0;font-size:14px}.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:var(--accent)}
 .rhero{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-end;padding:40px 0 56px;border-bottom:1px solid var(--line)}
@@ -113,7 +121,7 @@ EXTRA_CSS = """
 .cols{display:flex;flex-wrap:wrap;gap:48px 64px;padding:56px 0 96px}
 .main{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:48px}
 .side{flex:1 1 300px;display:flex;flex-direction:column;gap:20px}
-h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 16px}
+h2.h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 16px}
 .tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .tracks li{border-bottom:1px solid var(--line)}
 .tracks li a{display:flex;gap:16px;align-items:baseline;padding:16px 4px;color:var(--ink);text-decoration:none;transition:background .15s}
@@ -141,7 +149,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 16px}
 .pprev:hover{color:#fff;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .panel{background:var(--paper2);padding:28px;display:flex;flex-direction:column;gap:14px}
-.panel h3{font-size:26px;margin:0}
+.panel h2.h3{font-size:26px;margin:0}
 .panel .btn{justify-content:center}
 .dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
 .dl:first-of-type{border-top:0}
@@ -175,6 +183,14 @@ def page(title, body, depth, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hymns for the Church">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="https://hymns-redesign.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header>
@@ -234,25 +250,26 @@ def release_page(r):
         else:
             vid_html = f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{y}" title="{esc(t)} video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
         video = f'''<div>
-<h3>Watch and learn</h3>
+<h2 class="h3">Watch and learn</h2>
 {vid_html}
 </div>'''
     if PREVIEW:
-        player = f'<div><h3>Play</h3><a class="pprev" href="{SP}{sid}"><span class="play sm" aria-hidden="true"></span><span><strong>{esc(title)}</strong><br>Play on Spotify</span></a></div>'
+        player = f'<div><h2 class="h3">Play</h2><a class="pprev" href="{SP}{sid}"><span class="play sm" aria-hidden="true"></span><span><strong>{esc(title)}</strong><br>Play on Spotify</span></a></div>'
     else:
-      player = f'<div><h3>Play</h3><iframe class="spot{' compact' if single else ''}" src="https://open.spotify.com/embed/album/{sid}" title="{esc(title)} on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
+      player = f'<div><h2 class="h3">Play</h2><iframe class="spot{' compact' if single else ''}" src="https://open.spotify.com/embed/album/{sid}" title="{esc(title)} on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
     also = ALSO_ON.get(slug)
     also_html = ''
     if also:
         t2, s2 = next((x[0], x[1]) for x in R if x[1] == also)
         also_html = f'<p class="also">Also on <a href="{s2}.html">{esc(t2)}</a></p>'
     if single:
-        main = (video.replace('<h3>Watch and learn</h3>', '<h3>Watch</h3>') if video else '') + player + also_html
+        main = (video.replace('<h2 class="h3">Watch and learn</h2>', '<h2 class="h3">Watch</h2>') if video else '') + player + also_html
     else:
-        main = f'<div><h3>Songs</h3><ol class="tracks">{rows}</ol></div>' + player + video
+        main = f'<div><h2 class="h3">Songs</h2><ol class="tracks">{rows}</ol></div>' + player + video
     apple = f'<a class="btn line" href="{AM}{APPLE[slug]}">Apple Music</a>' if slug in APPLE else ''
     yt_btn = f'<a class="btn line" href="{YT}{vids[0][1]}">YouTube</a>' if vids else ''
     lead = '<!-- Add the PDF links here when they are ready: replace each "Coming soon" with <a href="files/your-file.pdf">Download</a> -->'
+    church_open, church_close = ('', '') if SHOW_CHURCH_FILES else ('<!-- hidden until lead sheets exist\n', '\n-->')
     sheets = ''.join(f'<div class="dl"><span>{label}</span><em>Coming soon</em></div>\n' for label in ['Lead sheet (PDF)', 'Chord chart (PDF)', 'Lyrics'])
     body = f'''<div class="wrap">
 <p class="crumb"><a href="../index.html#music">&larr; All releases</a></p>
@@ -270,16 +287,16 @@ def release_page(r):
 </div>
 <aside class="side">
 <div class="panel">
-<h3>Open in</h3>
+<h2 class="h3">Open in</h2>
 <a class="btn dark" href="{SP}{sid}">Spotify</a>
 {apple}
 {yt_btn}
 </div>
-<div class="panel">
-<h3>For your church</h3>
+{church_open}<div class="panel">
+<h2 class="h3">For your church</h2>
 {lead}
 {sheets}<p class="small">Want to use this in your church before the charts are up? <a href="../contact.html">Get in touch</a>.</p>
-</div>
+</div>{church_close}
 </aside>
 </div>
 </div>'''
@@ -296,13 +313,13 @@ def song_page(r, i):
     video = ''
     if y:
         if PREVIEW:
-            video = f'<div><h3>Watch</h3><a class="video vprev" href="{YT}{y}"><span class="play" aria-hidden="true"></span><span>Watch &ldquo;{esc(t)}&rdquo; on YouTube</span></a></div>'
+            video = f'<div><h2 class="h3">Watch</h2><a class="video vprev" href="{YT}{y}"><span class="play" aria-hidden="true"></span><span>Watch &ldquo;{esc(t)}&rdquo; on YouTube</span></a></div>'
         else:
-            video = f'<div><h3>Watch</h3><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{y}" title="{esc(t)} video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>'
+            video = f'<div><h2 class="h3">Watch</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{y}" title="{esc(t)} video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>'
     if PREVIEW:
-        player = f'<div><h3>Play</h3><a class="pprev" href="https://open.spotify.com/track/{tsp}"><span class="play sm" aria-hidden="true"></span><span><strong>{esc(t)}</strong><br>Play on Spotify</span></a></div>'
+        player = f'<div><h2 class="h3">Play</h2><a class="pprev" href="https://open.spotify.com/track/{tsp}"><span class="play sm" aria-hidden="true"></span><span><strong>{esc(t)}</strong><br>Play on Spotify</span></a></div>'
     else:
-        player = f'<div><h3>Play</h3><iframe class="spot compact" src="https://open.spotify.com/embed/track/{tsp}" title="{esc(t)} on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
+        player = f'<div><h2 class="h3">Play</h2><iframe class="spot compact" src="https://open.spotify.com/embed/track/{tsp}" title="{esc(t)} on Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>'
     notes = f'<p class="also">From <a href="../music/{rslug}.html">{esc(rtitle)}</a></p>'
     single = AS_SINGLE.get((rslug, i))
     if single:
@@ -321,6 +338,7 @@ def song_page(r, i):
     apple = APPLE_TRACK.get((rslug, i))
     apple_btn = f'<a class="btn line" href="{AM}{apple}">Apple Music</a>' if apple else (f'<a class="btn line" href="{AM}{APPLE[rslug]}">Apple Music</a>' if rslug in APPLE else '')
     yt_btn = f'<a class="btn line" href="{YT}{y}">YouTube</a>' if y else ''
+    church_open, church_close = ('', '') if SHOW_CHURCH_FILES else ('<!-- hidden until lead sheets exist\n', '\n-->')
     sheets = ''.join(f'<div class="dl"><span>{label}</span><em>Coming soon</em></div>\n' for label in ['Lead sheet (PDF)', 'Chord chart (PDF)', 'Lyrics'])
     body = f'''<div class="wrap">
 <p class="crumb"><a href="../music/{rslug}.html">&larr; {esc(rtitle)}</a></p>
@@ -340,16 +358,16 @@ def song_page(r, i):
 </div>
 <aside class="side">
 <div class="panel">
-<h3>Open in</h3>
+<h2 class="h3">Open in</h2>
 <a class="btn dark" href="https://open.spotify.com/track/{tsp}">Spotify</a>
 {apple_btn}
 {yt_btn}
 </div>
-<div class="panel">
-<h3>For your church</h3>
+{church_open}<div class="panel">
+<h2 class="h3">For your church</h2>
 <!-- Add the PDF links here when they are ready: replace each "Coming soon" with <a href="../files/your-file.pdf">Download</a> -->
 {sheets}<p class="small">Want to use this in your church before the charts are up? <a href="../contact.html">Get in touch</a>.</p>
-</div>
+</div>{church_close}
 </aside>
 </div>
 </div>'''
@@ -401,7 +419,7 @@ def index_page():
 <div class="wrap">
 <div class="head">
 <h2>The songs</h2>
-<p>Each hymn has its own page with a video to learn from, listening links, and lead sheets for your church.</p>
+<p>Each hymn has its own page with listening links, and videos to learn from.</p>
 </div>
 <ol class="songs">
 {songs}</ol>
@@ -475,7 +493,7 @@ def contact_page():
 </div>
 <aside class="side">
 <div class="panel">
-<h3>Listen along</h3>
+<h2 class="h3">Listen along</h2>
 <a class="btn dark" href="''' + ARTIST + '''">Spotify</a>
 <a class="btn line" href="''' + APPLE_ARTIST + '''">Apple Music</a>
 <a class="btn line" href="''' + CHANNEL + '''">YouTube</a>
@@ -493,6 +511,12 @@ open(OUT + '/index.html', 'w').write(index_page())
 open(OUT + '/contact.html', 'w').write(contact_page())
 thanks = '<div class="wrap"><div class="cols" style="padding-top:96px"><div class="main"><div><p class="eyebrow">Message sent</p><h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">Thank you</h1><p class="blurb" style="margin:0">Luke has your message and will get back to you soon.</p><p style="margin-top:28px"><a class="btn dark" href="index.html">Back to the home page</a></p></div></div></div></div>'
 open(OUT + '/thanks.html', 'w').write(page('Thank you | Hymns for the Church', thanks, 0, 'Thanks for contacting Hymns for the Church.'))
+nf = '<div class="wrap"><div class="cols" style="padding-top:96px"><div class="main"><div><p class="eyebrow">Page not found</p><h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">This page has wandered off</h1><p class="blurb" style="margin:0">The link may be old or mistyped. Try the songs or the full list of releases.</p><p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px"><a class="btn dark" href="/#songs">Browse the songs</a><a class="btn line" href="/#music">All releases</a></p></div></div></div></div>'
+open(OUT + '/404.html', 'w').write(page('Page not found | Hymns for the Church', nf, 0, 'Page not found.').replace('href="index.html', 'href="/index.html').replace('href="contact.html', 'href="/contact.html').replace('href="style.css', 'href="/style.css'))
+tools_dir = os.path.dirname(os.path.abspath(__file__))
+for f in ['og.png', 'favicon.svg', 'apple-touch-icon.png']:
+    if os.path.exists(os.path.join(tools_dir, f)):
+        shutil.copy(os.path.join(tools_dir, f), os.path.join(OUT, f))
 n_songs = 0
 for r in R:
     open(f'{OUT}/music/{r[1]}.html', 'w').write(release_page(r))
