@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Hymns for the Church</title>
+<meta name="claude:search" content="Contact Luke Hill about Hymns for the Church. A website redesign concept for a hymn writer, with warm paper tones, serif titles, song pages and a contact form.">
+<meta name="description" content="Contact Luke Hill about Hymns for the Church.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="Main">
+<a class="brand" href="index.html">Hymns for the Church</a>
+<div class="links">
+<a href="index.html#songs">Songs</a>
+<a href="index.html#music">Music</a>
+<a href="index.html#about">About</a>
+<a href="index.html#resources">Resources</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<div class="cols" style="padding-top:72px">
+<div class="main">
+<div>
+<p class="eyebrow">Contact</p>
+<h1 style="font-size:clamp(44px,6vw,68px);margin:12px 0 16px">Send Luke a message</h1>
+<p class="blurb" style="margin:0">Questions about using a hymn in your church, lead sheets, suggestions, or anything else. Luke would love to hear from you.</p>
+</div>
+<!-- Point action at a form service (for example Formspree or the WordPress contact form) so messages reach Luke's inbox. -->
+<form action="[FORM ENDPOINT]" method="post">
+<label><span>Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required></label>
+<label><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
+<label>Church (optional)<input type="text" name="church" autocomplete="organization"></label>
+<label>Message<textarea name="message"></textarea></label>
+<p class="small">By submitting this form you agree to receive email communication from Hymns for the Church.</p>
+<button class="btn red" type="submit">Send message</button>
+<p class="small" id="formnote" role="status"></p>
+</form>
+<script>{const f=document.querySelector('form');f.addEventListener('submit',e=>{if(f.getAttribute('action').startsWith('[')){e.preventDefault();document.getElementById('formnote').textContent='Preview only: this form is not connected yet, so nothing was sent.'}})}</script>
+</div>
+<aside class="side">
+<div class="panel">
+<h3>Listen along</h3>
+<a class="btn dark" href="https://open.spotify.com/artist/21q5OSg8JT1ICg0jO4j8wT">Spotify</a>
+<a class="btn line" href="https://music.apple.com/us/artist/luke-hill/1722127089">Apple Music</a>
+<a class="btn line" href="https://www.youtube.com/@HymnsfortheChurch">YouTube</a>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<span class="brand">Hymns for the Church</span>
+<div class="links">
+<a href="https://open.spotify.com/artist/21q5OSg8JT1ICg0jO4j8wT">Spotify</a>
+<a href="https://music.apple.com/us/artist/luke-hill/1722127089">Apple Music</a>
+<a href="https://www.youtube.com/@HymnsfortheChurch">YouTube</a>
+<a href="contact.html">Contact</a>
+</div>
+<small>&copy; Luke Hill. Soli Deo gloria.</small>
+</div>
+</footer>
+</body>
+</html>
